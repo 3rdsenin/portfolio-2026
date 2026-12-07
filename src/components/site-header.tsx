@@ -15,12 +15,12 @@ import {
 import { siteConfig } from "@/lib/site-data";
 
 const NAV_LINKS = [
-  { href: "#about", label: "About" },
+  { href: "/#about", label: "About" },
   { href: "/projects", label: "Projects" },
-  { href: "#experience", label: "Experience" },
-  { href: "#skills", label: "Skills" },
-  { href: "#certifications", label: "Certifications" },
-  { href: "#contact", label: "Contact" },
+  { href: "/#experience", label: "Experience" },
+  { href: "/#skills", label: "Skills" },
+  { href: "/#certifications", label: "Certifications" },
+  { href: "/#contact", label: "Contact" },
 ];
 
 export function SiteHeader() {
@@ -44,7 +44,7 @@ export function SiteHeader() {
             </Link>
           ))}
           <a
-            href={siteConfig.email ? `mailto:${siteConfig.email}` : "#contact"}
+            href={siteConfig.email ? `mailto:${siteConfig.email}` : "/#contact"}
             className={buttonVariants({ size: "sm" })}
           >
             Get in touch

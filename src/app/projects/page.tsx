@@ -1,8 +1,4 @@
-import Link from "next/link";
-
-import { Badge } from "@/components/ui/badge";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { caseStudies } from "@/lib/projects-data";
+import { ProjectsList } from "@/components/projects-list";
 
 export const metadata = {
   title: "Projects",
@@ -27,29 +23,7 @@ export default function ProjectsPage() {
         </a>
         .
       </p>
-      <div className="mt-8 flex flex-col gap-4">
-        {caseStudies.map((project) => (
-          <Link key={project.slug} href={`/projects/${project.slug}`}>
-            <Card className="transition-colors hover:bg-muted/50">
-              <CardHeader>
-                <CardTitle className="text-lg">{project.title}</CardTitle>
-              </CardHeader>
-              <CardContent className="flex flex-col gap-4">
-                <p className="text-sm text-muted-foreground">
-                  {project.summary}
-                </p>
-                <div className="flex flex-wrap gap-2">
-                  {project.stack.map((tech) => (
-                    <Badge key={tech} variant="secondary">
-                      {tech}
-                    </Badge>
-                  ))}
-                </div>
-              </CardContent>
-            </Card>
-          </Link>
-        ))}
-      </div>
+      <ProjectsList />
     </section>
   );
 }

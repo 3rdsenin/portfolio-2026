@@ -7,11 +7,27 @@ export const siteConfig = {
   // contact details, don't fabricate or guess one.
   email: null as string | null,
   location: "Accra, Ghana",
+  // Shown as a badge in the hero; set to null to hide.
+  availability: "Open to cloud & infrastructure roles and contracts" as string | null,
+  // Public booking page (Cal.com, Calendly...). null = the button is hidden.
+  bookingUrl: null as string | null,
+  // CV in /public. Confirm the PDF is current before deploying; null hides it.
+  cvUrl: "/paul-solomon-cv.pdf" as string | null,
   social: {
     github: "https://github.com/3rdsenin",
     linkedin: "https://www.linkedin.com/in/paultsolomon/",
   },
 };
+
+// Proof strip under the hero: each number is backed by a case study or the
+// experience section below. Keep them factual.
+export const highlights: { value: string; label: string }[] = [
+  { value: "7", label: "isolated network zones, each tested from inside" },
+  { value: "0", label: "files lost migrating ~490,000 irreplaceable files" },
+  { value: "~3 min", label: "from an outage to an alert on the phone" },
+  { value: "50%+", label: "fewer learner dropouts in training programs" },
+  { value: "90%", label: "certification pass rate as a cloud trainer" },
+];
 
 export const about = {
   heading: "About me",
@@ -106,7 +122,25 @@ export type SkillGroup = {
 export const skills: SkillGroup[] = [
   {
     category: "Cloud & Infrastructure",
-    items: ["AWS (EC2, Lambda, S3, IAM, CloudWatch)", "Microsoft Azure", "Docker", "Kubernetes", "Terraform"],
+    items: [
+      "AWS (EC2, Lambda, S3, IAM, CloudWatch)",
+      "Amazon Bedrock (AI agents)",
+      "Microsoft Azure",
+      "Docker",
+      "Kubernetes",
+      "Terraform",
+    ],
+  },
+  {
+    category: "Networking & Self-hosting",
+    items: [
+      "VLAN segmentation & stateful firewalls",
+      "ZFS / TrueNAS",
+      "Linux (Ubuntu) & systemd",
+      "Monitoring & alerting (Uptime Kuma, SMART)",
+      "DNS filtering (AdGuard Home)",
+      "Tailscale",
+    ],
   },
   {
     category: "Development",

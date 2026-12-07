@@ -2,6 +2,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { notFound } from "next/navigation";
 
+import { Diagram } from "@/components/diagrams";
 import { Badge } from "@/components/ui/badge";
 import { buttonVariants } from "@/components/ui/button";
 import { caseStudies } from "@/lib/projects-data";
@@ -84,6 +85,15 @@ export default async function ProjectPage({
           <h2 className="text-xl font-semibold tracking-tight">Problem</h2>
           <p className="mt-3 text-muted-foreground">{project.problem}</p>
         </section>
+
+        {project.diagram && (
+          <section>
+            <h2 className="text-xl font-semibold tracking-tight">Overview</h2>
+            <div className="mt-3 rounded-lg p-4 text-foreground ring-1 ring-foreground/10">
+              <Diagram name={project.diagram} />
+            </div>
+          </section>
+        )}
 
         <section>
           <h2 className="text-xl font-semibold tracking-tight">Approach</h2>

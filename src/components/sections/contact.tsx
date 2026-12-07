@@ -1,114 +1,78 @@
-"use client";
-
-import { useState, type FormEvent } from "react";
-
-import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
-import { Textarea } from "@/components/ui/textarea";
+import { buttonVariants } from "@/components/ui/button";
 import { siteConfig } from "@/lib/site-data";
 
-type Status = "idle" | "submitting" | "success" | "error";
+import { ContactForm } from "./contact-form";
+
+// The form needs RESEND_API_KEY + CONTACT_TO_EMAIL on the server. Without them
+// it used to fail on submit (HTTP 503), so show working alternatives instead.
+const emailConfigured = Boolean(
+  process.env.RESEND_API_KEY && process.env.CONTACT_TO_EMAIL,
+);
 
 export function Contact() {
-  const [status, setStatus] = useState<Status>("idle");
-  const [errorMessage, setErrorMessage] = useState<string | null>(null);
-
-  async function handleSubmit(event: FormEvent<HTMLFormElement>) {
-    event.preventDefault();
-    setStatus("submitting");
-    setErrorMessage(null);
-
-    const formData = new FormData(event.currentTarget);
-    const payload = Object.fromEntries(formData.entries());
-
-    try {
-      const response = await fetch("/api/contact", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(payload),
-      });
-
-      if (!response.ok) {
-        const data = await response.json().catch(() => null);
-        throw new Error(data?.error ?? "Something went wrong. Please try again.");
-      }
-
-      setStatus("success");
-      event.currentTarget.reset();
-    } catch (error) {
-      setStatus("error");
-      setErrorMessage(
-        error instanceof Error ? error.message : "Something went wrong.",
-      );
-    }
-  }
+  if (emailConfigured) return <ContactForm />;
 
   return (
-    <section id="contact" className="mx-auto w-full max-w-5xl px-6 py-16">
-      <h2 className="text-2xl font-semibold tracking-tight sm:text-3xl">
-        Get in touch
+    <section id="contact" className="mx-auto w-full max-w-5xl scroll-mt-20 px-6 py-16">
+      <div className="relative isolate overflow-hidden rounded-2xl bg-primary/[0.06] p-8 ring-1 ring-primary/20 sm:p-10">
+      <div aria-hidden className="pointer-events-none absolute -right-24 -top-24 -z-10 size-72 rounded-full bg-primary/15 blur-3xl" />
+      <p className="text-xs font-semibold uppercase tracking-[0.14em] text-primary">Contact</p>
+      <h2 className="mt-2 text-2xl font-semibold tracking-tight sm:text-3xl">
+        Let&rsquo;s talk
       </h2>
       <p className="mt-2 max-w-xl text-muted-foreground">
-        Have a project in mind or want to say hello? Send a message below
-        {siteConfig.email ? (
-          <>
-            , or email me directly at{" "}
-            <a href={`mailto:${siteConfig.email}`} className="underline">
-              {siteConfig.email}
-            </a>
-          </>
-        ) : (
-          <>
-            {" "}
-            or connect on{" "}
-            <a href={siteConfig.social.linkedin} className="underline">
-              LinkedIn
-            </a>
-          </>
-        )}
-        .
+        Hiring for cloud, infrastructure or product roles, or need help with a
+        project? The quickest way to reach me is below.
       </p>
-
-      <form onSubmit={handleSubmit} className="mt-8 flex max-w-xl flex-col gap-4">
-        <div className="flex flex-col gap-2">
-          <Label htmlFor="name">Name</Label>
-          <Input id="name" name="name" required disabled={status === "submitting"} />
-        </div>
-        <div className="flex flex-col gap-2">
-          <Label htmlFor="email">Email</Label>
-          <Input
-            id="email"
-            name="email"
-            type="email"
-            required
-            disabled={status === "submitting"}
-          />
-        </div>
-        <div className="flex flex-col gap-2">
-          <Label htmlFor="message">Message</Label>
-          <Textarea
-            id="message"
-            name="message"
-            rows={5}
-            required
-            disabled={status === "submitting"}
-          />
-        </div>
-
-        <Button type="submit" disabled={status === "submitting"} className="w-fit">
-          {status === "submitting" ? "Sending..." : "Send message"}
-        </Button>
-
-        {status === "success" && (
-          <p className="text-sm text-muted-foreground">
-            Thanks — your message has been sent. I&apos;ll get back to you soon.
-          </p>
+      <div className="mt-8 flex flex-wrap gap-3">
+        {siteConfig.email && (
+          <a
+            href={`mailto:${siteConfig.email}`}
+            className={buttonVariants({ size: "lg" })}
+          >
+            Email me
+          </a>
         )}
-        {status === "error" && (
-          <p className="text-sm text-destructive">{errorMessage}</p>
+        <a
+          href={siteConfig.social.linkedin}
+          target="_blank"
+          rel="noreferrer"
+          className={buttonVariants({
+            size: "lg",
+            variant: siteConfig.email ? "outline" : "default",
+          })}
+        >
+          Message me on LinkedIn
+        </a>
+        {siteConfig.bookingUrl && (
+          <a
+            href={siteConfig.bookingUrl}
+            target="_blank"
+            rel="noreferrer"
+            className={buttonVariants({ size: "lg", variant: "outline" })}
+          >
+            Book a call
+          </a>
         )}
-      </form>
+        {siteConfig.cvUrl && (
+          <a
+            href={siteConfig.cvUrl}
+            download
+            className={buttonVariants({ size: "lg", variant: "outline" })}
+          >
+            Download CV
+          </a>
+        )}
+        <a
+          href={siteConfig.social.github}
+          target="_blank"
+          rel="noreferrer"
+          className={buttonVariants({ size: "lg", variant: "ghost" })}
+        >
+          GitHub
+        </a>
+      </div>
+      </div>
     </section>
   );
 }
